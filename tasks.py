@@ -109,11 +109,20 @@ def installTEXBAT(cxt):
         (PROCESSED_PATH / scenario).mkdir(parents = True, exist_ok = True)
         
         for target_file in target_files:
+            # retrieve file
             print(f"Retrieving {TEXBAT_URL[8:]}{scenario}/{target_file} ...", flush = True)
+            possible_quick_access_Path = Path('data_samples') / 'TBAT_processed' / scenario / target_file
+            final_destination_Path = PROCESSED_PATH / scenario / target_file
+
+            # check if file is among those pre-installed within data_samples
+            if possible_quick_access_Path.is_file():
+                shutil.copy(possible_quick_access_Path, final_destination_Path)
+                continue
+            
             response = requests.get(TEXBAT_URL + scenario + '/' + target_file)
             response.raise_for_status()
 
-            with open(PROCESSED_PATH / scenario / target_file, 'wb') as file:
+            with open(final_destination_Path, 'wb') as file:
                 file.write(response.content)
 
     # open session for Earthdata login
@@ -126,6 +135,14 @@ def installTEXBAT(cxt):
 
         # retrieve file
         print(f"Retrieving {CDDIS_2012_URL[8:]}{day}/12n/{filename}")
+        possible_quick_access_Path = Path('data_samples') / 'CDDIS' / day / filename[:len(filename)-2]
+        final_destination_Path = CDDIS_PATH / day / filename[:len(filename)-2]
+
+        # check if file is among those pre-installed within data_samples
+        if possible_quick_access_Path.is_file():
+            shutil.copy(possible_quick_access_Path, final_destination_Path)
+            continue
+        
         response1 = login_session.get(CDDIS_2012_URL + day + '/' + '12n/' + filename)
         response1.raise_for_status()
 
@@ -144,6 +161,6 @@ def installTEXBAT(cxt):
         
         # decompress and log daily data
         decompressed_data = unlzw(compressed_data)
-        with open(CDDIS_PATH / day / filename[:len(filename)-2], 'wb') as file:
+        with open(final_destination_Path, 'wb') as file:
             file.write(decompressed_data)
        
