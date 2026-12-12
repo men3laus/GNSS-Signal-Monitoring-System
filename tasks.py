@@ -29,25 +29,6 @@ CDDIS_2012_URL = 'https://cddis.nasa.gov/archive/gnss/data/daily/2012/'
 earthdataUsername = cnfg['authentication']['EARTHDATA_LOGIN_USERNAME']
 earthdataPassword = cnfg['authentication']['EARTHDATA_LOGIN_PASSWORD']
 
-# TEMPORARY
-@task
-# delete ALL runtime artifacts
-def clear(cxt):
-    # created tensors
-    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
-    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    
-    # installed data
-    shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
-    shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
-        
-    # outputs
-    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
-    
-    # venv
-    Path('venvPython_path.txt').unlink(missing_ok = True)
-    shutil.rmtree('.venv')
-
 @task
 # only delete pipeline artifacts, keep /.venv
 def clearPipeline(cxt):
@@ -76,18 +57,12 @@ def runPipelineWithYUMCD(cxt):
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
     cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/AE.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/GMM.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/kNN.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/feature.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/prompt.py')
-    cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
 
 @task
 def installTEXBAT(cxt):    
     # define which scenarios present within the (cloud) 'processed' folder we're interested in
-    scenarios = ['ds2']
+    scenarios = ['ds2', 'ds3', 'ds7']
     
     # define which files we want from each scenario present within the (cloud) 'processed' folder
     target_files = [
@@ -166,19 +141,38 @@ def installTEXBAT(cxt):
 
 @task
 def runPipelineWithTEXBAT(cxt):
-    # created tensors
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    
-    # installed data
-    shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
-    shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
-        
-    # outputs
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
+    # clear any previous results
+    (Path.cwd() / 'TEXBAT' / 'TEXBAT_results').unlink(missing_ok = True)
+
     cxt.run(f'"{venv_Python_path}" -m invoke installTEXBAT')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py')
+
+    # run pipeline on ds2 and evaluate 
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds2')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds2')
+
+    # run pipeline on ds3 and evaluate
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds3')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds3')
+
+    # run pipeline on ds7 and evaluate
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds7')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds7')
+
+@task
+def runPipelineFromTensorsShortcut(cxt):
     cxt.run(f'"{venv_Python_path}" SourceCode/AE.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/GMM.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/kNN.py')

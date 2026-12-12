@@ -12,4 +12,20 @@ This section concerns the implementation of the pipeline originally conceived in
 
 **Execution Instructions**
 1. Run *launch.py* **from repository root** using the existing *Python* distribution. The path to the virtual environment's Python installation will be written to the file *venvPython_path.txt*.
-2. After *launch.py* finishes configuring the virtual environment, use <p align = 'center'>*```<venvPython_path> -m invoke runPipelineWithYUMCD```*</p> to run the entire pipeline, from input extraction to fusion/final decisions. You may use <p align = 'center'>*```<venvPython_path> -m invoke clear```*</p> to delete the *existing* virtual environment and all other runtime artifacts created by the executables.
+2. After *launch.py* finishes configuring the virtual environment, use <p align = 'center'>*```<venvPython_path> -m invoke runPipelineWithYUMCD```*</p> to run the entire pipeline, from input extraction to fusion/final decisions.
+
+**Cleanup**
+
+To delete the artifacts covered by the `clear` task, run the following commands in PowerShell **from the repository root**, using **system Python**. First stop Python processes using `.venv` and run `deactivate` if the environment is active.
+
+These paths match `config.ini_example`. Adjust the data and output paths if your `config.ini` uses different locations.
+
+```powershell
+python -c "import shutil; shutil.rmtree('data/train', ignore_errors=True)"
+python -c "import shutil; shutil.rmtree('data/test', ignore_errors=True)"
+python -c "import shutil; shutil.rmtree('data/TBAT_processed', ignore_errors=True)"
+python -c "import shutil; shutil.rmtree('data/CDDIS', ignore_errors=True)"
+python -c "import shutil; shutil.rmtree('outputs', ignore_errors=True)"
+python -c "import shutil; shutil.rmtree('.venv')"
+python -c "from pathlib import Path; Path('venvPython_path.txt').unlink(missing_ok=True)"
+```
