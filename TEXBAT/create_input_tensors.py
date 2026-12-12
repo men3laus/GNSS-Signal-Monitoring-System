@@ -3,6 +3,7 @@ from pathlib import Path
 from scipy.io import loadmat
 from gnss_lib_py import RinexNav
 import json
+import argparse
 
 # get path to TEXBAT data
 cnfg = ConfigParser()
@@ -31,8 +32,24 @@ test_data_path = tensors_data_path / 'test'
 train_data_path.mkdir(exist_ok = True)
 test_data_path.mkdir(exist_ok = True)
 
+# allow desired scenario to be passed as a command-line argument
+arg_parser = argparse.ArgumentParser()
+arg_parser.add_argument(
+    '--scenario',
+    choices = ['ds2', 'ds3', 'ds7'],
+    default = 'ds2',
+)
+
+# store spoofing signal start times (offsets) for each scenario according to Table 2, Lemmenes paper
+# NOTE: these are calculated "in seconds after start of scenario two" 
+ONSETS = {'ds2':110.1, 'ds3': 118.9, 'ds7':110}
+
+# store signal start offsets relative to cleanStatic
+# "time into recording at which sample 0 was received"
+OFFSETS = {'ds2': 2.99691752, 'ds3': 2.20332084, 'ds7': 0}
+
 # CHOOSE SCENARIO TO WORK WITH FROM THOSE INSTALLED; DEFAULT IS 'ds2'
-scenario = 'ds2'
+scenario = arg_parser.parse_args().scenario
 
 # CHOOSE DAY WHOSE EPHEMERIS DATA WE WANT TO PULL FROM CDDIS;
 # DEFAULT IS 258 BECAUSE cleanStatic was recorded on the 14th of Sep
@@ -86,8 +103,10 @@ for pre_tensor in pre_tensors:
 # parse CDDIS data for the chosen day
 ephemerides = RinexNav(cddis_data_path / str(cddis_day) / f"brdc{cddis_day}0.12n")
 
-# create tensors
+# create tensors and their ground truth label
 tensors = []
+tensor_labels = []
+onset = ONSETS[scenario] + OFFSETS['ds2'] - OFFSETS[scenario]
 for pre_tensor_id in range(29, len(pre_tensors_2)):
     pre_tensor = pre_tensors_2[pre_tensor_id]
     tensor = []
@@ -137,6 +156,10 @@ for pre_tensor_id in range(29, len(pre_tensors_2)):
             tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides) / pReRange_norm
 
     tensors.append(tensor)
+    if pre_tensor[0][1] >= onset:
+        tensor_labels.append(1)
+    else:
+        tensor_labels.append(0)
 
 # create the JSON files; use the same train / test split as YUMCD
 for i in range(int(len(tensors)/3)):
@@ -146,7 +169,8 @@ for i in range(int(len(tensors)/3)):
 for i in range(int(len(tensors)/3), len(tensors)):
     with open(test_data_path / f'tensor{i}.json', 'w') as tensor_file:
         json.dump(tensors[i], tensor_file, indent = 4)
-         
 
-    
-    
+# create a JSON file with ground truth labels
+with open(Path.cwd() / 'TEXBAT' / f'{scenario}_labels.json', 'w') as label_file:
+    json.dump(tensor_labels, label_file, indent = 4)
+
