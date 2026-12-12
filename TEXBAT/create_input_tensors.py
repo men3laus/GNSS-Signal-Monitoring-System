@@ -1,6 +1,8 @@
 from configparser import ConfigParser
 from pathlib import Path
 from scipy.io import loadmat
+from gnss_lib_py import RinexNav
+import json
 
 # get path to TEXBAT data
 cnfg = ConfigParser()
@@ -8,6 +10,16 @@ cnfg.read('config.ini')
 texbat_data_path = Path(cnfg['data']['TEXBAT_data_path'])
 processed_data_path = texbat_data_path / 'TBAT_processed'
 tensors_data_path = Path(cnfg['data']['Tensors_data_path'])
+
+# add main folder to the virtual environment's Python search path
+import sys
+sys.path.insert(0, str(texbat_data_path.parent))
+
+# get helper function
+from MoreCode.pseudorange_residuals import calculate_pseudorange_residual
+
+# path to data pulled from CDDIS
+cddis_data_path = texbat_data_path / 'CDDIS'
 
 # get normalization scalars
 Dopp_norm = int(cnfg['feature_normalization']['DOPPLER_SHIFT_NORMALIZATION_SCALAR'])
@@ -60,5 +72,81 @@ F_INDEX = 0 # index of the first entry to be selected; can take values between 0
 for i in range(F_INDEX, samples_len, 5):
     pre_tensors.append(samples[i])
 
-# parse CDDIS data for the chosen day
+# remove all pre-tensors without corresponding navsol data for their timestamps
+pre_tensors_2 = []
+for pre_tensor in pre_tensors:
+    entry = pre_tensor[0]
+    entry_ORT = entry[3] + entry[4]
 
+    for solution in navsol_data:
+        if solution[1] + solution[2] == entry_ORT:
+            pre_tensors_2.append(pre_tensor)
+            break
+
+# parse CDDIS data for the chosen day
+ephemerides = RinexNav(cddis_data_path / str(cddis_day) / f"brdc{cddis_day}0.12n")
+
+# create tensors
+tensors = []
+for pre_tensor_id in range(29, len(pre_tensors_2)):
+    pre_tensor = pre_tensors_2[pre_tensor_id]
+    tensor = []
+    for i in range(32):
+        tensor.append([0]*6)
+    
+    # create the set of features for the satellites who correspond to an entry in the pre-tensor
+    # and pad the rest of the 32 x 6 tensor with 0
+    for entry in pre_tensor:
+        satellite_number = int(entry[13])
+
+        if satellite_number <= 32:
+            # get corresponding navsol data for the timestamp
+            solution = []
+            for solution_it in navsol_data:
+                if solution_it[1] + solution_it[2] == entry[3] + entry[4]:
+                    solution = solution_it
+                    break
+
+            # Carrier-over-Noise ration and its temporal statistics
+            tensor[satellite_number - 1][0] = entry[8]
+
+            mean = 0; mean_cnt = 0
+            for sum_idx in range(30):
+                # for the rolling mean, use the previous pre-tensors' measurements for the same satellite
+                for past_entry in pre_tensors_2[pre_tensor_id - sum_idx]:
+                    if past_entry[13] == satellite_number and past_entry[8] != 0:
+                        mean += past_entry[8]
+                        mean_cnt += 1
+            if mean_cnt != 0:
+                mean /= mean_cnt
+            tensor[satellite_number - 1][1] = mean
+                
+            var = 0; var_cnt = 0
+            for var_idx in range(30):
+                for past_entry in pre_tensors_2[pre_tensor_id - var_idx]:
+                    if past_entry[13] == satellite_number and past_entry[8] != 0:
+                        var += (past_entry[8] - mean) ** 2
+                        var_cnt += 1
+            if var_cnt != 0:
+                var /= var_cnt
+            tensor[satellite_number - 1][2] = var
+
+            # Doppler shift, pseudorange, and pseudorange residual
+            tensor[satellite_number - 1][3] = entry[5] / Dopp_norm
+            tensor[satellite_number - 1][4] = entry[7] / pRange_norm
+            tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides) / pReRange_norm
+
+    tensors.append(tensor)
+
+# create the JSON files; use the same train / test split as YUMCD
+for i in range(int(len(tensors)/3)):
+    with open(train_data_path / f'tensor{i}.json', 'w') as tensor_file:
+        json.dump(tensors[i], tensor_file, indent = 4)
+
+for i in range(int(len(tensors)/3), len(tensors)):
+    with open(test_data_path / f'tensor{i}.json', 'w') as tensor_file:
+        json.dump(tensors[i], tensor_file, indent = 4)
+         
+
+    
+    

@@ -9,3 +9,4 @@ openai
 requests
 scipy
 unlzw3
+gnss_lib_py

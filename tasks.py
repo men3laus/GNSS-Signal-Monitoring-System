@@ -163,4 +163,26 @@ def installTEXBAT(cxt):
         decompressed_data = unlzw(compressed_data)
         with open(final_destination_Path, 'wb') as file:
             file.write(decompressed_data)
-       
+
+@task
+def runPipelineWithTEXBAT(cxt):
+    # created tensors
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    
+    # installed data
+    shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
+    shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
+        
+    # outputs
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+
+    cxt.run(f'"{venv_Python_path}" -m invoke installTEXBAT')
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/AE.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/GMM.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/kNN.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/feature.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/prompt.py')
+    cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+    cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')

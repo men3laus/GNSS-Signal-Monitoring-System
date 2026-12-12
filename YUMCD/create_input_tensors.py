@@ -43,21 +43,23 @@ with (
             features.append(observation_dict['cn0_G1'][time_idx][satll_idx])
 
             mean = 0; mean_cnt = 0
-            for sum_idx in range(time_idx, time_idx - 30, -1):
-                if(observation_dict['cn0_G1'][sum_idx][satll_idx] != 0):
-                    mean += observation_dict['cn0_G1'][sum_idx][satll_idx]
-                    mean_cnt += 1
-            if mean_cnt != 0:
-                mean /= mean_cnt
+            if features[0] != 0:
+                for sum_idx in range(time_idx, time_idx - 30, -1):
+                    if(observation_dict['cn0_G1'][sum_idx][satll_idx] != 0):
+                        mean += observation_dict['cn0_G1'][sum_idx][satll_idx]
+                        mean_cnt += 1
+                if mean_cnt != 0:
+                    mean /= mean_cnt
             features.append(mean)
 
             var = 0; var_cnt = 0
-            for var_idx in range(time_idx, time_idx - 30, -1):
-                if(observation_dict['cn0_G1'][var_idx][satll_idx] != 0):
-                    var += (observation_dict['cn0_G1'][var_idx][satll_idx] - mean) ** 2
-                    var_cnt += 1
-            if var_cnt != 0:
-                var /= var_cnt
+            if features[0] != 0:
+                for var_idx in range(time_idx, time_idx - 30, -1):
+                    if(observation_dict['cn0_G1'][var_idx][satll_idx] != 0):
+                        var += (observation_dict['cn0_G1'][var_idx][satll_idx] - mean) ** 2
+                        var_cnt += 1
+                if var_cnt != 0:
+                    var /= var_cnt
             features.append(var)
             
             # Doppler shift, pseudorange, and pseudorange residual
