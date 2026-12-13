@@ -31,7 +31,6 @@ EPS = 1e-12
 CALIB_Q_LOW = 0.9
 CALIB_Q_HIGH = 0.995
 BOUNDARY_BAND = 0.10
-MIN_GATE = 0.30
 
 FINAL_THRESHOLD = 0.50
 
@@ -164,11 +163,14 @@ def main():
         q_high=CALIB_Q_HIGH,
     )
 
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    # Paper Eq. (7): r_hat_i = (1 - p_GMM_i) * r_ci + p_GMM_i.
     gate = 1.0 - p_gmm
-    boundary_mask = (np.abs(risk_llm - FINAL_THRESHOLD) <= BOUNDARY_BAND)
-    gate = np.where(boundary_mask, np.minimum(gate, MIN_GATE), gate)
+    final_risk = gate * risk_llm + p_gmm
 
-    final_risk = gate * risk_llm + (1.0 - gate) * p_gmm
+    # Retain the boundary flag for diagnostics only; it does not affect fusion.
+    boundary_mask = (np.abs(risk_llm - FINAL_THRESHOLD) <= BOUNDARY_BAND)
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
     final_label = np.where(final_risk >= FINAL_THRESHOLD, "abnormal", "normal")
 
     with open(OUT_TXT, "w", encoding="utf-8") as f:

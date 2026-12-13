@@ -29,6 +29,19 @@ CDDIS_2012_URL = 'https://cddis.nasa.gov/archive/gnss/data/daily/2012/'
 earthdataUsername = cnfg['authentication']['EARTHDATA_LOGIN_USERNAME']
 earthdataPassword = cnfg['authentication']['EARTHDATA_LOGIN_PASSWORD']
 
+# === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+def _clearPipelineOutputs():
+    # Keep repeated-inference evidence when switching datasets or TEXBAT scenarios.
+    if OUTPUT_PATH.is_dir():
+        for path in OUTPUT_PATH.iterdir():
+            if path.name == 'semantic_repeats':
+                continue
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
+# === END AI-WRITTEN CODE (OpenAI Codex) ===
+
 @task
 # only delete pipeline artifacts, keep /.venv
 def clearPipeline(cxt):
@@ -53,15 +66,12 @@ def runPipelineWithYUMCD(cxt):
     shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
     shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
         
-    # outputs
-    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
-
-     # clear any previous results
-    (Path.cwd() / 'YUMCD' / 'YUMCD_results').unlink(missing_ok = True)
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    _clearPipelineOutputs()
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
 
     cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
     cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" YUMCD/generate_results_YUMCD.py')
 
 @task
 def installTEXBAT(cxt):    
@@ -147,40 +157,49 @@ def installTEXBAT(cxt):
 def runPipelineWithTEXBAT(cxt):
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
-
-    # clear any previous results
-    (Path.cwd() / 'TEXBAT' / 'TEXBAT_results').unlink(missing_ok = True)
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    _clearPipelineOutputs()
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
 
     cxt.run(f'"{venv_Python_path}" -m invoke installTEXBAT')
 
     # run pipeline on ds2 and evaluate 
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds2')
-    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds2')
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut --scenario ds2')
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
 
     # run pipeline on ds3 and evaluate
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    _clearPipelineOutputs()
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds3')
-    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds3')
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut --scenario ds3')
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
 
     # run pipeline on ds7 and evaluate
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    _clearPipelineOutputs()
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds7')
-    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds7')
+    # === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut --scenario ds7')
+    # === END AI-WRITTEN CODE (OpenAI Codex) ===
 
+# === BEGIN AI-WRITTEN CODE (OpenAI Codex) ===
 @task
-def runPipelineFromTensorsShortcut(cxt):
+def runPipelineFromTensorsShortcut(cxt, scenario='yumcd'):
+    if scenario not in ('yumcd', 'ds2', 'ds3', 'ds7'):
+        raise ValueError('Unknown dataset/scenario.')
     cxt.run(f'"{venv_Python_path}" SourceCode/AE.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/GMM.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/kNN.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/feature.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/prompt.py')
-    cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+    cxt.run(f'"{venv_Python_path}" MoreCode/repeated_semantic_inference.py --scenario {scenario}')
+# === END AI-WRITTEN CODE (OpenAI Codex) ===

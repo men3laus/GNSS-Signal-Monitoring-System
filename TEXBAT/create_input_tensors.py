@@ -22,11 +22,6 @@ from MoreCode.pseudorange_residuals import calculate_pseudorange_residual
 # path to data pulled from CDDIS
 cddis_data_path = texbat_data_path / 'CDDIS'
 
-# get normalization scalars
-Dopp_norm = int(cnfg['feature_normalization']['DOPPLER_SHIFT_NORMALIZATION_SCALAR'])
-pRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_NORMALIZATION_SCALAR'])
-pReRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_RES_NORMALIZATION_SCALAR'])
-
 train_data_path = tensors_data_path / 'train'
 test_data_path = tensors_data_path / 'test'
 train_data_path.mkdir(exist_ok = True)
@@ -151,9 +146,9 @@ for pre_tensor_id in range(29, len(pre_tensors_2)):
             tensor[satellite_number - 1][2] = var
 
             # Doppler shift, pseudorange, and pseudorange residual
-            tensor[satellite_number - 1][3] = entry[5] / Dopp_norm
-            tensor[satellite_number - 1][4] = entry[7] / pRange_norm
-            tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides) / pReRange_norm
+            tensor[satellite_number - 1][3] = entry[5]
+            tensor[satellite_number - 1][4] = entry[7]
+            tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides)
 
     tensors.append(tensor)
     if pre_tensor[0][1] >= onset:

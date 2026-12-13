@@ -32,6 +32,6 @@ Then choose a pipeline:
 .\.venv\Scripts\python.exe -m invoke runPipelineWithTEXBAT
 ```
 
-TEXBAT inputs use bundled samples or automatic downloads. Runs replace generated tensors and pipeline outputs.
+TEXBAT inputs use bundled samples or automatic downloads. Each pipeline trains and clusters once, then repeats semantic inference and fusion ten times with GPT-4o at temperature 0.2. Runs replace generated tensors and working pipeline outputs; repeated-inference archives are retained.
 
-**Outputs:** final decisions in `outputs/fusion/fused_results.jsonl` (default location); evaluation reports in `YUMCD/YUMCD_results` and `TEXBAT/TEXBAT_results`.
+**Outputs:** final decisions from the latest repeat in `outputs/fusion/fused_results.jsonl` (default location). Plain JSON records append to `YUMCD/YUMCD_results.jsonl` and `TEXBAT/TEXBAT_results.jsonl`: ten run records and one summary per experiment, including accuracy, AUC, precision, recall, F1, AUC mean/std, and MeanStd(score), with LLM-only comparisons. Rates use [0, 1]; undefined metrics are `null`. Run metadata supports combining experiments later. Prompts, fixed inputs, per-run outputs, and summaries are archived under `outputs/semantic_repeats/`.
