@@ -33,6 +33,19 @@ with (
     test_index = st_index + 10 * 60
     fn_index = st_index + 30 * 60
 
+    # 
+    tensor_labels = []
+    for time_idx in range(29, fn_index - st_index):
+        if time_idx >= 150 and time_idx <= 420 \
+            or time_idx >= 521 and time_idx <= 680  \
+                or time_idx >= 845 and time_idx <= 1550 \
+                    or time_idx >= 1620 and time_idx <= 1920:
+            tensor_labels.append(1)
+        else:
+            tensor_labels.append(0)
+    with open(Path.cwd() / 'YUMCD' / f'yumcd_labels.json', 'w') as label_file:
+        json.dump(tensor_labels, label_file, indent = 4)
+
     # we'll start at 12:30:29 to be able to calculate 30s moving mean/variance
     for time_idx in range(st_index + 29, fn_index):
         tensor_temp = []
@@ -67,7 +80,7 @@ with (
                 observation_dict['cpMes_G1'][time_idx][satll_idx] / Dopp_norm
             ) # NOTE: swap
             features.append(
-                observation_dict['prMes_G1'][time_idx][satll_idx] / pRange_norm
+                observation_dict['prMes_G1'][time_idx][satll_idx] / (pRange_norm * 1000)
             )
             features.append(
                 satellite_dict['prRes_G'][time_idx][satll_idx] / pReRange_norm

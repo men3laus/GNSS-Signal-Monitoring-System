@@ -1,31 +1,37 @@
-# Vladimir Șontea (NetID: vs3006) Capstone Project
+# GNSS Signal Monitoring System
 
-## Full Pipeline Implementation of a Label-Free GNSS Spoofing Framework
+> This README was written by AI (OpenAI Codex).
 
-**About**
-This section concerns the implementation of the pipeline originally conceived in [this](https://doi.org/10.1109/LCOMM.2026.3670467) paper.
+Vladimir Șontea's capstone project (NetID: `vs3006`), based on [a label-free GNSS detection framework](https://doi.org/10.1109/LCOMM.2026.3670467).
 
-**Preliminary Requirements**
-1. **latest** *Python* installed with **latest** distribution of *pip*.
-2. The '1221' folder found [here](https://data.mendeley.com/datasets/nxk9r22wd6/1). For ease of operations, suggested practice is extracting it to a new subfolder of this master folder (e.g., *./data/*).
-3. A *config.ini* file following the structure of the example. **All fields are mandatory**.
+Supports spoofing experiments on **YUMCD** and **TEXBAT DS2, DS3, and DS7**.
 
-**Execution Instructions**
-1. Run *launch.py* **from repository root** using the existing *Python* distribution. The path to the virtual environment's Python installation will be written to the file *venvPython_path.txt*.
-2. After *launch.py* finishes configuring the virtual environment, use <p align = 'center'>*```<venvPython_path> -m invoke runPipelineWithYUMCD```*</p> to run the entire pipeline, from input extraction to fusion/final decisions.
+- Builds normalized `32 × 6` GNSS feature tensors.
+- Trains a CNN autoencoder and Gaussian mixture model on unlabeled training tensors.
+- Clusters test tensors and obtains LLM assessments of spoofing risk.
+- Fuses statistical and semantic scores into per-sample risks and `normal`/`abnormal` decisions.
+- Evaluates accuracy, precision, recall, F1, ROC AUC, and confusion matrices.
 
-**Cleanup**
+Ground-truth labels are used only for evaluation. Final decisions are currently produced for the test split.
 
-To delete the artifacts covered by the `clear` task, run the following commands in PowerShell **from the repository root**, using **system Python**. First stop Python processes using `.venv` and run `deactivate` if the environment is active.
+**Run — PowerShell, from the repository root**
 
-These paths match `config.ini_example`. Adjust the data and output paths if your `config.ini` uses different locations.
+Fill all fields in `config.ini` following [the example](config.ini_example), including OpenAI and Earthdata credentials. For YUMCD, download [`1221`](https://data.mendeley.com/datasets/nxk9r22wd6/1) into `YUMCD_data_path`.
+
+Set up the environment:
 
 ```powershell
-python -c "import shutil; shutil.rmtree('data/train', ignore_errors=True)"
-python -c "import shutil; shutil.rmtree('data/test', ignore_errors=True)"
-python -c "import shutil; shutil.rmtree('data/TBAT_processed', ignore_errors=True)"
-python -c "import shutil; shutil.rmtree('data/CDDIS', ignore_errors=True)"
-python -c "import shutil; shutil.rmtree('outputs', ignore_errors=True)"
-python -c "import shutil; shutil.rmtree('.venv')"
-python -c "from pathlib import Path; Path('venvPython_path.txt').unlink(missing_ok=True)"
+python launch.py
 ```
+
+Then choose a pipeline:
+
+```powershell
+.\.venv\Scripts\python.exe -m invoke runPipelineWithYUMCD
+# or
+.\.venv\Scripts\python.exe -m invoke runPipelineWithTEXBAT
+```
+
+TEXBAT inputs use bundled samples or automatic downloads. Runs replace generated tensors and pipeline outputs.
+
+**Outputs:** final decisions in `outputs/fusion/fused_results.jsonl` (default location); evaluation reports in `YUMCD/YUMCD_results` and `TEXBAT/TEXBAT_results`.
