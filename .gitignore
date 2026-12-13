@@ -1,0 +1,8 @@
+config.ini
+Papers/
+
+.venv/
+*.txt
+
+data/
+outputs/

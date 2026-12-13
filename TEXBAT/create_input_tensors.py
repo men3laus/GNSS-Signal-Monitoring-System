@@ -4,6 +4,10 @@ from scipy.io import loadmat
 from gnss_lib_py import RinexNav
 import json
 import argparse
+# ===== BEGIN AI-CREATED CODE =====
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+# ===== END AI-CREATED CODE =====
 
 # get path to TEXBAT data
 cnfg = ConfigParser()
@@ -21,11 +25,6 @@ from MoreCode.pseudorange_residuals import calculate_pseudorange_residual
 
 # path to data pulled from CDDIS
 cddis_data_path = texbat_data_path / 'CDDIS'
-
-# get normalization scalars
-Dopp_norm = int(cnfg['feature_normalization']['DOPPLER_SHIFT_NORMALIZATION_SCALAR'])
-pRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_NORMALIZATION_SCALAR'])
-pReRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_RES_NORMALIZATION_SCALAR'])
 
 train_data_path = tensors_data_path / 'train'
 test_data_path = tensors_data_path / 'test'
@@ -151,15 +150,24 @@ for pre_tensor_id in range(29, len(pre_tensors_2)):
             tensor[satellite_number - 1][2] = var
 
             # Doppler shift, pseudorange, and pseudorange residual
-            tensor[satellite_number - 1][3] = entry[5] / Dopp_norm
-            tensor[satellite_number - 1][4] = entry[7] / pRange_norm
-            tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides) / pReRange_norm
+            tensor[satellite_number - 1][3] = entry[5]
+            tensor[satellite_number - 1][4] = entry[7]
+            tensor[satellite_number - 1][5] = calculate_pseudorange_residual(entry, solution, ephemerides)
 
     tensors.append(tensor)
     if pre_tensor[0][1] >= onset:
         tensor_labels.append(1)
     else:
         tensor_labels.append(0)
+
+# ===== BEGIN AI-CREATED CODE =====
+n_train = int(len(tensors) / 3)
+x = np.asarray(tensors, dtype=float)
+valid = x.any(axis=2)
+scaler = MinMaxScaler(clip=True).fit(x[:n_train][valid[:n_train]])
+x[valid] = scaler.transform(x[valid])
+tensors = x.tolist()
+# ===== END AI-CREATED CODE =====
 
 # create the JSON files; use the same train / test split as YUMCD
 for i in range(int(len(tensors)/3)):

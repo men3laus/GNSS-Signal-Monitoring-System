@@ -1,6 +1,10 @@
 from configparser import ConfigParser
 from pathlib import Path
 import json
+# ===== BEGIN AI-CREATED CODE =====
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+# ===== END AI-CREATED CODE =====
 
 # get path to YUMCD data
 cnfg = ConfigParser()
@@ -9,12 +13,6 @@ yumcd_data_path = Path(cnfg['data']['YUMCD_data_path'])
 processed_data_path = yumcd_data_path / '1221' / 'Processed data'
 tensors_data_path = Path(cnfg['data']['Tensors_data_path'])
 
-# get normalization scalars
-Dopp_norm = int(cnfg['feature_normalization']['DOPPLER_SHIFT_NORMALIZATION_SCALAR'])
-pRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_NORMALIZATION_SCALAR'])
-pReRange_norm = int(cnfg['feature_normalization']['PSEUDORANGE_RES_NORMALIZATION_SCALAR'])
-
-tensor = 0
 train_data_path = tensors_data_path / 'train'
 test_data_path = tensors_data_path / 'test'
 train_data_path.mkdir(exist_ok = True)
@@ -46,6 +44,7 @@ with (
     with open(Path.cwd() / 'YUMCD' / f'yumcd_labels.json', 'w') as label_file:
         json.dump(tensor_labels, label_file, indent = 4)
 
+    tensors = []
     # we'll start at 12:30:29 to be able to calculate 30s moving mean/variance
     for time_idx in range(st_index + 29, fn_index):
         tensor_temp = []
@@ -77,29 +76,29 @@ with (
             
             # Doppler shift, pseudorange, and pseudorange residual
             features.append(
-                observation_dict['cpMes_G1'][time_idx][satll_idx] / Dopp_norm
+                observation_dict['cpMes_G1'][time_idx][satll_idx]
             ) # NOTE: swap
             features.append(
-                observation_dict['prMes_G1'][time_idx][satll_idx] / (pRange_norm * 1000)
+                observation_dict['prMes_G1'][time_idx][satll_idx]
             )
             features.append(
-                satellite_dict['prRes_G'][time_idx][satll_idx] / pReRange_norm
+                satellite_dict['prRes_G'][time_idx][satll_idx]
             )
             
             tensor_temp.append(features)
+            
+        tensors.append(tensor_temp)
 
-        if time_idx < test_index:
-            with open(train_data_path / f'tensor{tensor}.json', 'w') as tensor_file:
-                json.dump(tensor_temp, tensor_file, indent = 4)
-                tensor += 1
-        else:
-            with open(test_data_path / f'tensor{tensor}.json', 'w') as tensor_file:
-                json.dump(tensor_temp, tensor_file, indent = 4)
-                tensor += 1
+# ===== BEGIN AI-CREATED CODE =====
+n_train = test_index - st_index - 29
+x = np.asarray(tensors, dtype=float)
+valid = x.any(axis=2)
+scaler = MinMaxScaler(clip=True).fit(x[:n_train][valid[:n_train]])
+x[valid] = scaler.transform(x[valid])
+tensors = x.tolist()
 
-
-        
-
-    
-
-
+for tensor, sample in enumerate(tensors):
+    output_path = train_data_path if tensor < n_train else test_data_path
+    with open(output_path / f'tensor{tensor}.json', 'w') as tensor_file:
+        json.dump(sample, tensor_file, indent = 4)
+# ===== END AI-CREATED CODE =====
