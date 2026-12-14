@@ -166,9 +166,7 @@ def main():
 
     gate = 1.0 - p_gmm
     boundary_mask = (np.abs(risk_llm - FINAL_THRESHOLD) <= BOUNDARY_BAND)
-    gate = np.where(boundary_mask, np.minimum(gate, MIN_GATE), gate)
-
-    final_risk = gate * risk_llm + (1.0 - gate) * p_gmm
+    final_risk = gate * risk_llm + p_gmm
     final_label = np.where(final_risk >= FINAL_THRESHOLD, "abnormal", "normal")
 
     with open(OUT_TXT, "w", encoding="utf-8") as f:
