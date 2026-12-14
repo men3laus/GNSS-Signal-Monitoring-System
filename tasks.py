@@ -44,11 +44,21 @@ def clearPipeline(cxt):
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
 @task
-def runPipelineWithYUMCD(cxt):
+def runPipelineWithYUMCD(cxt, id, model, temperature):
     # created tensors
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
-    
+
+    cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
+    runPipelineFromTensorsShortcut(cxt)
+
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py --model {model} --temperature {temperature}')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" YUMCD/generate_results_YUMCD.py --ID {id}')
+
+@task
+def replicateYUMCDResults(cxt):
     # installed data
     shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
     shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
@@ -56,9 +66,14 @@ def runPipelineWithYUMCD(cxt):
     # outputs
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
-    cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
-    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" YUMCD/generate_results_YUMCD.py')
+    # any previous results
+    (Path.cwd() / 'YUMCD' / 'YUMCD_results').unlink(missing_ok = True)
+
+    global_id = 0
+    for model in ['gpt-4o', 'gpt-5.6', 'gpt-6.1-terra']:
+        for temp in [0.2, 0.1]:
+            runPipelineWithYUMCD(cxt, str(global_id + 1) + str((global_id + 1)**2), model, temp)
+            global_id += 1
 
 @task
 def installTEXBAT(cxt):    
@@ -179,5 +194,4 @@ def runPipelineFromTensorsShortcut(cxt):
     cxt.run(f'"{venv_Python_path}" SourceCode/kNN.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/feature.py')
     cxt.run(f'"{venv_Python_path}" SourceCode/prompt.py')
-    cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
-    cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+

@@ -1,3 +1,11 @@
+import argparse
+arg_parser = argparse.ArgumentParser()
+arg_parser.add_argument(
+    '--ID', 
+    type = str
+)
+id = arg_parser.parse_args().ID
+
 # ===== BEGIN AI-CREATED CODE =====
 import json
 from configparser import ConfigParser
@@ -38,6 +46,7 @@ def evaluate_results():
     splits = {split: [labels[i] for i in ids] for split, ids in split_ids.items()}
     y_true = splits['test']
     record = {
+        'experiment_id': id,
         'accuracy': accuracy_score(y_true, [{'normal': 0, 'abnormal': 1}[row['final_label']] for row in rows]),
         'roc_auc': roc_auc_score(y_true, [row['final_risk'] for row in rows]) if len(set(y_true)) == 2 else None,
         'labels': {split: {'total': len(values), 'nominal': values.count(0), 'spoofing': values.count(1),

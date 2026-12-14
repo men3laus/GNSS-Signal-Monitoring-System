@@ -38,12 +38,21 @@ with (open(SPOOFING_CLUSTER_PROMPT, 'r', encoding = 'utf-8') as spoofing_file,
     spoofing_cluster_prompt = spoofing_file.read()
     llm_cluster_summaries = summaries_file.read()
     print("Making LLM call...")
-    response = client.responses.create(
-        model = args.model,
-        temperature = args.temperature,
-        instructions = spoofing_cluster_prompt,
-        input = llm_cluster_summaries
-    )
+    if args.model == 'gpt-6.1-terra':
+        response = client.responses.create(
+            model = args.model,
+            temperature = args.temperature,
+            instructions = spoofing_cluster_prompt,
+            input = llm_cluster_summaries,
+            reasoning = {'effort': 'none'}
+        )
+    else:
+        response = client.responses.create(
+            model = args.model,
+            temperature = args.temperature,
+            instructions = spoofing_cluster_prompt,
+            input = llm_cluster_summaries,
+        )
 
     # write response
     output_file.write(response.output_text)

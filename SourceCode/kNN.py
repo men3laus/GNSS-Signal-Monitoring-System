@@ -176,11 +176,11 @@ class DualBranchCNN1DAE(nn.Module):
 def extract_latent_features(model_path: Path) -> np.ndarray:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    if REUSE_LATENT and LATENT_NPY.exists() and FILE_LIST_TXT.exists():
-        print(f"[INFO] Reusing existing latent: {LATENT_NPY}")
-        latents = np.load(LATENT_NPY)
-        print(f"[INFO] latent shape={latents.shape}")
-        return latents
+    #if REUSE_LATENT and LATENT_NPY.exists() and FILE_LIST_TXT.exists():
+        #print(f"[INFO] Reusing existing latent: {LATENT_NPY}")
+        #latents = np.load(LATENT_NPY)
+        #print(f"[INFO] latent shape={latents.shape}")
+        #return latents
 
     dataset = GNSSJsonDataset(TEST_DIRS)
     loader = DataLoader(
