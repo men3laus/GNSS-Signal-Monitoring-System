@@ -56,9 +56,6 @@ def runPipelineWithYUMCD(cxt):
     # outputs
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
-     # clear any previous results
-    (Path.cwd() / 'YUMCD' / 'YUMCD_results').unlink(missing_ok = True)
-
     cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
     cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
     cxt.run(f'"{venv_Python_path}" YUMCD/generate_results_YUMCD.py')

@@ -141,4 +141,8 @@ for tensor, sample in enumerate(tensors):
     output_path = train_data_path if tensor < n_train else test_data_path
     with open(output_path / f'tensor{tensor}.json', 'w') as tensor_file:
         json.dump(sample, tensor_file, indent = 4)
+
+with open(tensors_data_path / 'yumcd_run.json', 'w') as run_file:
+    json.dump({key: f'{seconds // 3600:02}:{seconds % 3600 // 60:02}:{seconds % 60:02}'
+               for key, seconds in (('start', start_time), ('test_start', test_time), ('end', end_time))}, run_file)
 # ===== END AI-CREATED CODE =====

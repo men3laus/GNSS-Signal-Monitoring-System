@@ -3,6 +3,7 @@ from configparser import ConfigParser
 
 from openai import OpenAI
 import argparse
+import json
 
 # get path to outputs & LLM prompt
 cnfg = ConfigParser()
@@ -47,3 +48,7 @@ with (open(SPOOFING_CLUSTER_PROMPT, 'r', encoding = 'utf-8') as spoofing_file,
     # write response
     output_file.write(response.output_text)
 
+# ===== BEGIN AI-CREATED CODE =====
+with open(OUTPUT_DIR / 'run_settings.json', 'w') as settings_file:
+    json.dump(vars(args), settings_file)
+# ===== END AI-CREATED CODE =====
