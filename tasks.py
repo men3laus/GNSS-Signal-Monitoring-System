@@ -29,6 +29,9 @@ CDDIS_2012_URL = 'https://cddis.nasa.gov/archive/gnss/data/daily/2012/'
 earthdataUsername = cnfg['authentication']['EARTHDATA_LOGIN_USERNAME']
 earthdataPassword = cnfg['authentication']['EARTHDATA_LOGIN_PASSWORD']
 
+global GLOBAL_ID
+GLOBAL_ID = 0
+
 @task
 # only delete pipeline artifacts, keep /.venv
 def clearPipeline(cxt):
@@ -44,12 +47,16 @@ def clearPipeline(cxt):
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
 @task
-def runPipelineWithYUMCD(cxt, id, model, temperature):
+def runPipelineWithYUMCD(cxt, id, model = 'gpt-4o', temperature = '0.2', time_frame = [12, 30, 13, 0]):
     # created tensors
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    
+    start_hour, start_minute, end_hour, end_minute = time_frame
 
-    cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py')
+    cxt.run(f'"{venv_Python_path}" YUMCD/create_input_tensors.py \
+            --start-time-hour {start_hour} --start-time-minute {start_minute}\
+            --end-time-hour {end_hour} --end-time-minute {end_minute}')
     runPipelineFromTensorsShortcut(cxt)
 
     for _ in range(10):
@@ -66,14 +73,40 @@ def replicateYUMCDResults(cxt):
     # outputs
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
 
+    global GLOBAL_ID
+    for model in ['gpt-4o', 'gpt-5.6', 'gpt-6.1-terra']:
+        for temp in [0.2, 0.1, 0]:
+            runPipelineWithYUMCD(cxt, id = str(GLOBAL_ID + 1) + str((GLOBAL_ID + 1)**2), model = model, temperature = temp)
+            GLOBAL_ID += 1
+
+@task
+def expandYUMCDResults(cxt):
+    # installed data
+    shutil.rmtree(TEXBAT_PATH / 'TBAT_processed', ignore_errors = True)
+    shutil.rmtree(TEXBAT_PATH / 'CDDIS', ignore_errors = True)
+
+    # outputs
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+
+    global GLOBAL_ID
+    for time_frame in [[12, 30, 13,  0], [14, 12, 14, 42], [14, 43, 15, 13], [15, 36, 16,  6], [16, 16, 16, 46], [13, 16, 14, 16], [15, 36, 16, 36]]:
+        start_hour, start_minute, end_hour, end_minute = time_frame
+        id = f'{GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2}'
+        runPipelineWithYUMCD(cxt, id = id, time_frame = time_frame)
+        GLOBAL_ID += 1
+
+@task
+def YUMCDResults(cxt):
+    clearPipeline(cxt)
+
     # any previous results
     (Path.cwd() / 'YUMCD' / 'YUMCD_results').unlink(missing_ok = True)
 
-    global_id = 0
-    for model in ['gpt-4o', 'gpt-5.6', 'gpt-6.1-terra']:
-        for temp in [0.2, 0.1]:
-            runPipelineWithYUMCD(cxt, str(global_id + 1) + str((global_id + 1)**2), model, temp)
-            global_id += 1
+    global GLOBAL_ID
+    GLOBAL_ID = 0
+
+    replicateYUMCDResults(cxt)
+    expandYUMCDResults(cxt)
 
 @task
 def installTEXBAT(cxt):    
