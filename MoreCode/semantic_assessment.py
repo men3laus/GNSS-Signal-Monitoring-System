@@ -2,6 +2,7 @@ from pathlib import Path
 from configparser import ConfigParser
 
 from openai import OpenAI
+import argparse
 
 # get path to outputs & LLM prompt
 cnfg = ConfigParser()
@@ -17,6 +18,16 @@ OUTPUT_DIR.mkdir(parents = True, exist_ok = True)
 # get API key for LLM calls
 GPT_API_key = cnfg['keys']['OPENAI_API_key']
 
+# allow for chosen model and temperature to be passed as command line arguments; set defaults from framework paper
+arg_parser = argparse.ArgumentParser()
+arg_parser.add_argument(
+    '--model', default = 'gpt-4o'
+)
+arg_parser.add_argument(
+    '--temperature', type = float, default = 0.2
+)
+args = arg_parser.parse_args()
+
 # make LLM call and get semantic assessment from LLM
 client = OpenAI(api_key = GPT_API_key)
 with (open(SPOOFING_CLUSTER_PROMPT, 'r', encoding = 'utf-8') as spoofing_file,
@@ -27,7 +38,8 @@ with (open(SPOOFING_CLUSTER_PROMPT, 'r', encoding = 'utf-8') as spoofing_file,
     llm_cluster_summaries = summaries_file.read()
     print("Making LLM call...")
     response = client.responses.create(
-        model = 'gpt-5.5-pro',
+        model = args.model,
+        temperature = args.temperature,
         instructions = spoofing_cluster_prompt,
         input = llm_cluster_summaries
     )
