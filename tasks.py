@@ -190,6 +190,8 @@ def installTEXBAT(cxt):
 
 @task
 def runPipelineWithTEXBAT(cxt):
+    global GLOBAL_ID 
+    
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
     shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
@@ -199,10 +201,14 @@ def runPipelineWithTEXBAT(cxt):
 
     cxt.run(f'"{venv_Python_path}" -m invoke installTEXBAT')
 
-    # run pipeline on ds2 and evaluate 
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds2')
     cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds2')
+    for _ in range(10):
+        # run pipeline on ds2 and evaluate 
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds2 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2}')
+    GLOBAL_ID += 1
 
     # run pipeline on ds3 and evaluate
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
@@ -210,7 +216,11 @@ def runPipelineWithTEXBAT(cxt):
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds3')
     cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds3')
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds3 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2}')
+    GLOBAL_ID += 1
 
     # run pipeline on ds7 and evaluate
     shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
@@ -218,7 +228,49 @@ def runPipelineWithTEXBAT(cxt):
     shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
     cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors.py --scenario ds7')
     cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
-    cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds7')
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds7 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2}')
+    GLOBAL_ID += 1
+
+    # run pipeline on ds2 with alternative tensor creation
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors_2.py --scenario ds2')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds2 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2} --protocol-2')
+    GLOBAL_ID += 1
+
+    # run pipeline on ds3 with alternative tensor creation
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors_2.py --scenario ds3')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds3 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2} --protocol-2')
+    GLOBAL_ID += 1
+
+    # run pipeline on ds7 with alternative tensor creation
+    shutil.rmtree(DATA_PATH / 'train', ignore_errors = True)
+    shutil.rmtree(DATA_PATH / 'test', ignore_errors = True)
+    shutil.rmtree(OUTPUT_PATH, ignore_errors = True)
+    cxt.run(f'"{venv_Python_path}" TEXBAT/create_input_tensors_2.py --scenario ds7')
+    cxt.run(f'"{venv_Python_path}" -m invoke runPipelineFromTensorsShortcut')
+    for _ in range(10):
+        cxt.run(f'"{venv_Python_path}" MoreCode/semantic_assessment.py')
+        cxt.run(f'"{venv_Python_path}" SourceCode/Concat.py')
+        cxt.run(f'"{venv_Python_path}" TEXBAT/generate_results_TEXBAT.py --scenario ds7 --ID {GLOBAL_ID + 1}{(GLOBAL_ID + 1)**2} --protocol-2')
+    GLOBAL_ID += 1
+
+
 
 @task
 def runPipelineFromTensorsShortcut(cxt):

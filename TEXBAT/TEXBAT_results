@@ -1,69 +1,60 @@
-
-================================================================
-                    TEXBAT EVALUATION | DS2                     
-================================================================
-Run time: 2026-12-13 01:30:56+04:00 (Dubai)
-Labels:   ds2_labels.json
-Samples:  260 | Normal: 0 | Spoofing: 260
-----------------------------------------------------------------
-Accuracy:  100.00%
-Precision: 100.00%
-Recall:    100.00%
-F1 score:  1.0000
-ROC AUC:   N/A (only one class present)
-
-Precision, recall and F1 use Spoofing (1) as the positive class.
-
-Confusion matrix (rows = actual, columns = predicted)
-Actual / Predicted          Normal    Spoofing
-Normal                           0           0
-Spoofing                         0         260
-
-N/A means the metric is undefined for these labels or predictions.
-================================================================
-
-================================================================
-                    TEXBAT EVALUATION | DS3                     
-================================================================
-Run time: 2026-12-13 01:32:57+04:00 (Dubai)
-Labels:   ds3_labels.json
-Samples:  260 | Normal: 0 | Spoofing: 260
-----------------------------------------------------------------
-Accuracy:  100.00%
-Precision: 100.00%
-Recall:    100.00%
-F1 score:  1.0000
-ROC AUC:   N/A (only one class present)
-
-Precision, recall and F1 use Spoofing (1) as the positive class.
-
-Confusion matrix (rows = actual, columns = predicted)
-Actual / Predicted          Normal    Spoofing
-Normal                           0           0
-Spoofing                         0         260
-
-N/A means the metric is undefined for these labels or predictions.
-================================================================
-
-================================================================
-                    TEXBAT EVALUATION | DS7                     
-================================================================
-Run time: 2026-12-13 01:36:35+04:00 (Dubai)
-Labels:   ds7_labels.json
-Samples:  270 | Normal: 0 | Spoofing: 270
-----------------------------------------------------------------
-Accuracy:  100.00%
-Precision: 100.00%
-Recall:    100.00%
-F1 score:  1.0000
-ROC AUC:   N/A (only one class present)
-
-Precision, recall and F1 use Spoofing (1) as the positive class.
-
-Confusion matrix (rows = actual, columns = predicted)
-Actual / Predicted          Normal    Spoofing
-Normal                           0           0
-Spoofing                         0         270
-
-N/A means the metric is undefined for these labels or predictions.
-================================================================
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "11", "accuracy": 0.9961538461538462, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 45, "spoofing": 85, "nominal_fraction": 0.34615384615384615}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "24", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 130, "nominal": 54, "spoofing": 76, "nominal_fraction": 0.4153846153846154}, "test": {"total": 260, "nominal": 0, "spoofing": 260, "nominal_fraction": 0.0}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "39", "accuracy": 1.0, "roc_auc": null, "labels": {"train": {"total": 135, "nominal": 51, "spoofing": 84, "nominal_fraction": 0.37777777777777777}, "test": {"total": 270, "nominal": 0, "spoofing": 270, "nominal_fraction": 0.0}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "416", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 230, "nominal": 115, "spoofing": 115, "nominal_fraction": 0.5}, "test": {"total": 416, "nominal": 208, "spoofing": 208, "nominal_fraction": 0.5}}, "scenario": "ds2", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "525", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 260, "nominal": 130, "spoofing": 130, "nominal_fraction": 0.5}, "test": {"total": 474, "nominal": 237, "spoofing": 237, "nominal_fraction": 0.5}}, "scenario": "ds3", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
+{"experiment_id": "636", "accuracy": 0.5, "roc_auc": 0.5, "labels": {"train": {"total": 250, "nominal": 125, "spoofing": 125, "nominal_fraction": 0.5}, "test": {"total": 454, "nominal": 227, "spoofing": 227, "nominal_fraction": 0.5}}, "scenario": "ds7", "model": "gpt-4o", "temperature": 0.2}
